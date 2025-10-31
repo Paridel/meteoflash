@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'config/api_config.dart';
 import 'dart:convert';
 
 void main() {
@@ -46,9 +47,9 @@ class _PrevisionInterfaceState extends State<PrevisionInterface> {
       return;
     }
 
-    final String apiKey = '2ad03568bbfc817b2139d7b93a9f95a1';
+    final String _apiKey = ApiConfig.openWeatherApiKey;
     final String url =
-        'https://api.openweathermap.org/data/2.5/weather?q=$ville&appid=$apiKey&units=metric&lang=fr';
+        'https://api.openweathermap.org/data/2.5/weather?q=$ville&appid=$_apiKey&units=metric&lang=fr';
 
     try {
       final response = await http.get(Uri.parse(url));
@@ -136,6 +137,9 @@ class DonneesMeteoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final temp = donneesMeteo['main']['temp'] as double;
+    final humidite = donneesMeteo['main']['humidity'];
+    final vitesseVent = donneesMeteo['wind']['speed'];
+    final ville = donneesMeteo['name'];
     final description = donneesMeteo['weather'][0]['description'] as String;
     final weatherMain = donneesMeteo['weather'][0]['main'] as String;
 
@@ -146,8 +150,15 @@ class DonneesMeteoWidget extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            Text(
+              ville,
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             Icon(icone, size: 80, color: Theme.of(context).primaryColor),
             const SizedBox(height: 12),
             Text(
@@ -162,6 +173,31 @@ class DonneesMeteoWidget extends StatelessWidget {
             Text(
               'Description : $description',
               style: const TextStyle(fontSize: 16, color: Colors.deepPurple),
+            ),
+            SizedBox(height: 15),
+
+            // Informations supplémentaires
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Column(
+                  children: [
+                    Icon(Icons.water_drop, color: Colors.blue),
+                    SizedBox(height: 5),
+                    Text('Humidité'),
+                    Text('$humidite%', style: TextStyle(fontWeight: FontWeight.bold)),
+                  ],
+                ),
+                Column(
+                  children: [
+                    Icon(Icons.air, color: Colors.grey),
+                    SizedBox(height: 5),
+                    Text('Vent'),
+                    Text('${vitesseVent.toStringAsFixed(1)} m/s',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
+                  ],
+                ),
+              ],
             ),
           ],
         ),

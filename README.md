@@ -2,6 +2,25 @@
 
 A new Flutter project.
 
+## Configuration
+
+1. Copiez le fichier de configuration exemple :
+```bash
+   cp lib/config/api_config.example.dart lib/config/api_config.dart
+```
+
+2. Obtenez votre clé API OpenWeather :
+   - Créez un compte sur https://openweathermap.org/api
+   - Vérifiez votre email
+   - Récupérez votre clé API
+
+3. Ouvrez `lib/config/api_config.dart` et remplacez `YOUR_API_KEY_HERE` par votre clé
+
+4. Lancez l'application :
+```bash
+   flutter run
+```
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.

@@ -30,6 +30,7 @@ class PrevisionInterface extends StatefulWidget {
 
 class _PrevisionInterfaceState extends State<PrevisionInterface> {
   final TextEditingController _villeController = TextEditingController();
+
   bool _isLoading = false;
   Map<String, dynamic>? _DonneesMeteo;
 

@@ -48,9 +48,9 @@ class _PrevisionInterfaceState extends State<PrevisionInterface> {
       return;
     }
 
-    final String _apiKey = ApiConfig.openWeatherApiKey;
+    final String apiKey = ApiConfig.openWeatherApiKey;
     final String url =
-        'https://api.openweathermap.org/data/2.5/weather?q=$ville&appid=$_apiKey&units=metric&lang=fr';
+        'https://api.openweathermap.org/data/2.5/weather?q=$ville&appid=$apiKey&units=metric&lang=fr';
 
     try {
       final response = await http.get(Uri.parse(url));
